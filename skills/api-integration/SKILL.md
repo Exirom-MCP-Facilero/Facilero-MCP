@@ -18,11 +18,11 @@ When none of the Facilero tools are available, the server is not signed in yet: 
 ## Code
 
 - Take every endpoint path, field name, header, status value and the callback signature check from the tool results. Mark what the documentation does not give as a placeholder for the user to fill in.
-- The API key and secret are on the "API Keys" page of the Facilero back office. In code, read them from the environment or a secret store; never ask the user to paste them into the conversation and never write them into code.
+- The API key and secret are on the "API Keys" page of the Facilero back office. Among merchant users only an admin user can be given that page: a developer who does not see it gets the keys from their company's admin user. In code, read them from the environment or a secret store; never ask the user to paste them into the conversation and never write them into code.
 
 ## A callback did not arrive
 
-1. Ask for the Transaction ID (the `transactionId` of the API answer, "Transaction ID" in the back office), not the merchant's own Request ID. Read the transaction with the tool of its type: `get_card_transaction`, `get_apm_transaction`, `get_refund_transaction`, `get_card_payout_transaction` or `get_apm_payout_transaction`.
+1. Ask for the Transaction ID (the `transactionId` of the API answer, "Transaction ID" in the back office), not the merchant's own Request ID. Read the transaction with the tool of its type: `get_card_transaction`, `get_apm_transaction`, `get_refund_transaction`, `get_card_payout_transaction` or `get_apm_payout_transaction`. When the type is not known, try them in turn until one returns the transaction; an answer that it is not of that type means: try the next tool.
 2. Read the guide "Help with the API integration" and answer as it says:
    - the request gave no callback URL, so no callback was sent;
    - the transaction is still in Processing or Customer Verification, so the callback comes when its status changes;

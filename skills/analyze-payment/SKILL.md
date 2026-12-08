@@ -11,9 +11,10 @@ When none of the Facilero tools are available, the server is not signed in yet: 
 
 ## 1. Find the transaction
 
-- With a Transaction ID (the `transactionId` of the API answer or callback, "Transaction ID" in the back office; not the merchant's own Request ID), call the tool of its type: `get_card_transaction` for a card payment or chargeback, `get_apm_transaction`, `get_refund_transaction`, `get_card_payout_transaction` or `get_apm_payout_transaction`. When the user does not say the type, try `get_card_transaction` first, then `get_apm_transaction`.
-- Without a Transaction ID, search over a short period with `search_card_payments`, `search_apm_payments`, `search_card_payouts`, `search_apm_payouts` or `search_refunds`, narrowed by merchant account, status, decline code or card BIN. The search does not filter by Request ID: pick the transaction by its amount, currency and time, and when several match, ask the user for the Transaction ID.
-- `get_refunds` lists the refunds of a payment; `get_hpp_intent` shows the payment page a payment started from.
+- With a Transaction ID (the `transactionId` of the API answer or callback, "Transaction ID" in the back office; not the merchant's own Request ID), call the tool of its type: `get_card_transaction` for a card payment or chargeback, `get_apm_transaction`, `get_refund_transaction`, `get_card_payout_transaction` or `get_apm_payout_transaction`. When the user does not say the type, try them in this order until one returns the transaction: `get_card_transaction`, `get_apm_transaction`, `get_card_payout_transaction`, `get_apm_payout_transaction`, `get_refund_transaction`. An answer that the transaction is not of that type means: try the next tool.
+- Without a Transaction ID, search over a short period with `search_card_payments`, `search_apm_payments`, `search_card_payouts` or `search_apm_payouts`, narrowed by merchant account, status or decline code, and for card payments and card payouts also by card BIN. `search_refunds` narrows only by merchant and period. The search does not filter by Request ID: pick the transaction by its amount, currency and time, and when several match, ask the user for the Transaction ID.
+- A time the user gives may be in their own time zone, while the tools use server time: search from 12 hours before to 12 hours after it, and pick by amount and currency.
+- `get_refunds` lists the refunds of a payment; `get_hpp_intent` shows the payment page a card payment started from.
 
 ## 2. Explain the status
 
@@ -26,7 +27,7 @@ The tools return the stored status; the back office shows some of them under ano
 - `PENDING_RECONCILIATION`, shown as Processing: it is not known yet whether the provider processed the payment. Never advise sending it again.
 - Customer Verification (`CUSTOMER_VERIFICATION`): waiting for the customer, such as 3DS, a redirect to the payment method, the payment page form or identity verification.
 - Refunded (`REFUNDED`) and Chargeback (`CHARGEBACK`).
-- Success, Failed, Blocked, Refunded and Chargeback are final, but a Failed payment still becomes Success when the provider's success arrives later; a callback with Success then goes to the callback URL the payment request gave.
+- Success, Failed, Blocked, Refunded and Chargeback are final, but a Failed payment or payout still becomes Success when the provider's success arrives later; a callback with Success then goes to the callback URL the payment request gave.
 - The answers to payment, payout and refund requests and the callbacks show Blocked as Failed and Pending Reconciliation as Processing; a status request can return them as they are.
 
 ## 3. Explain a decline
@@ -35,7 +36,7 @@ For a Failed or Blocked payment, call `list_integration_guides` once, then read 
 
 1. Start with whether the customer was charged. Blocked: not charged. Failed: say only what the group of its decline code says.
 2. Say what the code means, in the words of the guide and of the decline description the transaction gives, and what the merchant can do next.
-3. After 1010, 3021 or a technical error the payment can still become Success, even after a status request showed Failed, so a new payment for the same purchase can charge the customer twice. Never present Failed as proof that the customer was not charged.
+3. After 1010, 3021 or a technical error the payment can still become Success, even after a status request showed Failed, so a new payment for the same purchase can charge the customer twice. A payout that failed with 1010 can also still become Success, so a new payout can pay the recipient twice. Never present Failed as proof that the customer was not charged or that the recipient was not paid.
 4. A general decline carries no more detail: never guess a reason.
 
 ## 4. What only Facilero support can do

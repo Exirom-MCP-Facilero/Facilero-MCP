@@ -98,8 +98,8 @@ Everything runs with your back-office access, for the merchants assigned to you,
 user has:
 
 - the Facilero API description and integration guides;
-- your card and APM payments, payouts, refunds and chargebacks, and the payment page a payment started from: look one
-  up by its Transaction ID or search a period;
+- your card and APM payments, payouts, refunds and chargebacks, and the payment page a card payment started from: look
+  one up by its Transaction ID or search a period;
 - your merchants and merchant accounts;
 - analytics: volume, approval rate, declines and card issuers;
 - your requests to Facilero support in the Requests section. If your user may create requests, the app can file a new
