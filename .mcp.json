@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "facilero": {
+      "type": "http",
+      "url": "https://mcp.facilero.com/mcp"
+    }
+  }
+}

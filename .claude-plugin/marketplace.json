@@ -1,0 +1,17 @@
+{
+  "name": "facilero-mcp",
+  "description": "Facilero's plugin for AI apps.",
+  "owner": {
+    "name": "Facilero",
+    "url": "https://facilero.com"
+  },
+  "plugins": [
+    {
+      "name": "facilero",
+      "source": "./",
+      "description": "Facilero's MCP server for your AI app, signed in with your Facilero back-office account, and skills for integrating with the Facilero API and explaining your payments.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}

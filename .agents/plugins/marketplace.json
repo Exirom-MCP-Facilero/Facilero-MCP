@@ -1,0 +1,20 @@
+{
+  "name": "facilero-mcp",
+  "interface": {
+    "displayName": "Facilero"
+  },
+  "plugins": [
+    {
+      "name": "facilero",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
