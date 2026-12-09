@@ -1,7 +1,7 @@
 {
   "name": "facilero",
-  "version": "0.1.0",
-  "description": "Facilero's MCP server for your AI app, signed in with your Facilero back-office account, and skills for integrating with the Facilero API and explaining your payments.",
+  "version": "0.2.0",
+  "description": "Facilero's production and sandbox MCP servers for your AI app, each signed in with your Facilero back-office account of that environment, and skills for integrating with the Facilero API and explaining your payments.",
   "author": {
     "name": "Facilero",
     "url": "https://facilero.com"
@@ -14,13 +14,13 @@
   "interface": {
     "displayName": "Facilero",
     "shortDescription": "Your Facilero payments and the Facilero API in your AI app.",
-    "longDescription": "Connects your AI app to Facilero with your own back-office account: you sign in on the Facilero back office with your email, password and one-time code, and the app sees only what your account sees there. It can read the Facilero API description and integration guides, look up your payments, payouts and refunds, show your merchants, accounts and analytics, and, if your account may, file and answer requests to Facilero support after you confirm the text. Two skills help integrate with the Facilero API and explain a payment's status or decline in plain words.",
+    "longDescription": "Connects your AI app to Facilero's production and sandbox servers with your own back-office accounts: you sign in on each environment's Facilero back office with your email, password and one-time code, and the app sees only what your account sees there. It can read the Facilero API description and integration guides, look up your payments, payouts and refunds, show your merchants, accounts and analytics, and, if your account may, report a bug or ask for a feature in the Requests section after you confirm the text. Two skills help integrate with the Facilero API and explain a payment's status or decline in plain words.",
     "developerName": "Facilero",
     "category": "Productivity",
     "websiteURL": "https://facilero.com",
     "privacyPolicyURL": "https://facilero.com/privacy-policy/",
     "defaultPrompt": [
-      "Why did the payment with this Transaction ID fail?",
+      "Why did my sandbox payment with this Request ID fail?",
       "How do I check that a Facilero callback really came from Facilero?"
     ]
   }

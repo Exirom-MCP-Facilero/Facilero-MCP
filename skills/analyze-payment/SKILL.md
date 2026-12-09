@@ -1,50 +1,59 @@
 ---
 name: analyze-payment
-description: Look up one of the merchant's own Facilero payments, payouts or refunds and explain its status or decline in plain words - whether the customer was charged, what the decline code means and what to do next. Use when the user gives a Transaction ID or describes a payment and asks what happened to it, why it failed, was declined or blocked, why it is still processing, or whether the customer was charged.
+description: Look up one of the merchant's own Facilero payments, payouts or refunds, on production or on sandbox, and explain its status or decline in plain words - whether the customer was charged, what the decline code means and what to do next. Use when the user gives a Transaction ID or their own Request ID, or describes a payment, and asks what happened to it, why it failed or was declined, why it is still processing, or whether the customer was charged, also for a test payment on sandbox.
 ---
 
 # Explain a Facilero payment
 
-Explain one transaction from what the tools of this plugin's Facilero server return, never from general knowledge. Every call runs with the signed-in user's own Facilero back-office access: the user sees only their own merchants' transactions, and only the tools their permissions allow. Your app may show the tool names with a prefix, such as `mcp__plugin_facilero_facilero__get_card_transaction`.
+Explain one transaction from what the tools of this plugin's Facilero servers return, never from general knowledge. Every call runs with the signed-in user's own Facilero back-office access: the user sees only their own merchants' transactions, and only the tools their permissions allow.
 
-When none of the Facilero tools are available, the server is not signed in yet: tell the user to sign in with their Facilero back-office account (in Claude Code, `/mcp`, the Facilero server, Authenticate; in Codex, `codex mcp login facilero`) and stop. When the transaction tools are missing but others are there, the user's account cannot see transactions: say so.
+## 1. Pick the server
 
-## 1. Find the transaction
+This plugin has two Facilero servers. Each is signed in separately, with the user's account of that environment's back office:
 
-- With a Transaction ID (the `transactionId` of the API answer or callback, "Transaction ID" in the back office; not the merchant's own Request ID), call the tool of its type: `get_card_transaction` for a card payment or chargeback, `get_apm_transaction`, `get_refund_transaction`, `get_card_payout_transaction` or `get_apm_payout_transaction`. When the user does not say the type, try them in this order until one returns the transaction: `get_card_transaction`, `get_apm_transaction`, `get_card_payout_transaction`, `get_apm_payout_transaction`, `get_refund_transaction`. An answer that the transaction is not of that type means: try the next tool.
-- Without a Transaction ID, search over a short period with `search_card_payments`, `search_apm_payments`, `search_card_payouts` or `search_apm_payouts`, narrowed by merchant account, status or decline code, and for card payments and card payouts also by card BIN. `search_refunds` narrows only by merchant and period. The search does not filter by Request ID: pick the transaction by its amount, currency and time, and when several match, ask the user for the Transaction ID.
+- `facilero`: production, the back office at `https://bo.facilero.com`, with real payments.
+- `facilero-sandbox`: sandbox, the back office at `https://bo.sandbox.facilero.com`, where merchants integrate and test; signed in with the merchant's sandbox back-office account.
+
+Use the sandbox server when the user is integrating or testing, or names sandbox; use the production server otherwise. When it is not clear which one the payment was made on, ask the user. Call only the tools of the server you picked: your app shows the server in the tool name, such as `mcp__plugin_facilero_facilero-sandbox__get_card_transaction` in Claude Code. A transaction exists only in the environment it was made in.
+
+When the tools of that server are not available, it is not signed in yet: tell the user to sign in to it with their back-office account of that environment (in Claude Code, `/mcp`, the server `plugin:facilero:facilero` or `plugin:facilero:facilero-sandbox`, Authenticate; in Codex, `codex mcp login facilero` or `codex mcp login facilero-sandbox`) and stop. When the transaction tools are missing but others are there, the user's account cannot see transactions: say so.
+
+## 2. Find the transaction
+
+The user may give their own Request ID (the `requestId` they sent in their request) or Facilero's Transaction ID (the numeric `transactionId` of the API answer or callback, "Transaction ID" in the back office). Merchants usually know the Request ID.
+
+- With a Request ID, search with it as `requestId` in the search tool of the transaction's type: `search_card_payments` for a card payment or chargeback, `search_apm_payments`, `search_card_payouts`, `search_apm_payouts` or `search_refunds`. When the user does not say the type, try them in that order until one finds it. A search by an id covers every date, so give no period. When it finds several transactions, ask the user which one they mean. Then read the transaction with the tool of its type, by the `id` the search result gives.
+- With a Transaction ID, call the tool of its type: `get_card_transaction` for a card payment or chargeback, `get_apm_transaction`, `get_refund_transaction`, `get_card_payout_transaction` or `get_apm_payout_transaction`. When the user does not say the type, try them in this order until one returns the transaction: `get_card_transaction`, `get_apm_transaction`, `get_card_payout_transaction`, `get_apm_payout_transaction`, `get_refund_transaction`. An answer that the transaction is not of that type means: try the next tool.
+- When the user does not say which of the two ids they gave, search with it as a Request ID first; when nothing is found and it is a number, use it as a Transaction ID.
+- Without either id, search over a short period with the same search tools, narrowed by the filters they offer, such as merchant account, status, decline code, currency or card BIN. Pick the transaction by its amount, currency and time, and when several match, ask the user for its Request ID or Transaction ID.
 - A time the user gives may be in their own time zone, while the tools use server time: search from 12 hours before to 12 hours after it, and pick by amount and currency.
 - `get_refunds` lists the refunds of a payment; `get_hpp_intent` shows the payment page a card payment started from.
 
-## 2. Explain the status
+## 3. Explain the status
 
-The tools return the stored status; the back office shows some of them under another name.
+The statuses are those of the Facilero API:
 
-- Success (`SUCCEED`).
-- Failed (`FAILED`): declined or failed; its decline code says why (step 3).
-- Blocked (`BLOCKED`), shown as Failed: Facilero stopped the payment itself before sending it to any bank or provider, so the customer was not charged.
-- `NEW`, `PENDING`, `PROCESSING`, shown as Processing: the result is not known yet.
-- `PENDING_RECONCILIATION`, shown as Processing: it is not known yet whether the provider processed the payment. Never advise sending it again.
-- Customer Verification (`CUSTOMER_VERIFICATION`): waiting for the customer, such as 3DS, a redirect to the payment method, the payment page form or identity verification.
-- Refunded (`REFUNDED`) and Chargeback (`CHARGEBACK`).
-- Success, Failed, Blocked, Refunded and Chargeback are final, but a Failed payment or payout still becomes Success when the provider's success arrives later; a callback with Success then goes to the callback URL the payment request gave.
-- The answers to payment, payout and refund requests and the callbacks show Blocked as Failed and Pending Reconciliation as Processing; a status request can return them as they are.
+- `NEW`, `PENDING`, `PROCESSING`: the result is not known yet. Never advise a new payment for the same purchase while it is not final.
+- `CUSTOMER_VERIFICATION`: waiting for the customer, such as 3DS, a redirect to the payment method, the payment page form or identity verification.
+- `SUCCEED`: the payment succeeded.
+- `FAILED`: declined or failed; its decline code says why (step 4).
+- `REFUNDED`: a successful payment that was refunded.
+- `CHARGEBACK`: a successful payment reversed by a chargeback.
+- `SUCCEED`, `FAILED`, `REFUNDED` and `CHARGEBACK` are final, but a Failed payment or payout still becomes Success when the provider's success arrives later; a callback with Success then goes to the callback URL the payment request gave.
 
-## 3. Explain a decline
+## 4. Explain a decline
 
-For a Failed or Blocked payment, call `list_integration_guides` once, then read with `read_integration_guide` the guide "Why did this payment fail?" and the guide "Declined and blocked payments for merchants", and answer as they say. In short:
+For a Failed payment, call `list_integration_guides` once, then read with `read_integration_guide` the guide "Why did this payment fail?" and the guide "Declined and blocked payments for merchants", and answer as they say. In short:
 
-1. Start with whether the customer was charged. Blocked: not charged. Failed: say only what the group of its decline code says.
+1. Start with whether the customer was charged: say only what that guide says for the group of its decline code.
 2. Say what the code means, in the words of the guide and of the decline description the transaction gives, and what the merchant can do next.
 3. After 1010, 3021 or a technical error the payment can still become Success, even after a status request showed Failed, so a new payment for the same purchase can charge the customer twice. A payout that failed with 1010 can also still become Success, so a new payout can pay the recipient twice. Never present Failed as proof that the customer was not charged or that the recipient was not paid.
 4. A general decline carries no more detail: never guess a reason.
 
-## 4. What only Facilero support can do
+## 5. Facilero support and the Requests section
 
-Changing a status, a refund made by support, sending a callback again, or a change of the merchant account's setup (limits, currencies, countries, card networks, payment methods) are done by Facilero support. Read the guide "Request to our support team" and follow it.
-
-- `create_back_office_request` and `reply_to_back_office_request` send at once in the user's name, notify Facilero support and cannot be deleted. Show the user the exact category, title and description (or reply text) first, and call them only after the user confirms it.
-- When these tools are not available to the user, tell them to file a request in the Requests section of the Facilero back office with the Transaction ID, or to contact Facilero support.
+- Changing a status, a refund made by support, sending a callback again, a change of the merchant account's setup (limits, currencies, countries, card networks, payment methods), and data these tools do not show are for Facilero support: tell the user to contact Facilero support, with the Transaction ID. Do not offer a request in the Requests section for them.
+- The Requests section of the back office is only for reporting a bug in the back office or in the API, or for asking for a new feature. For these, `create_back_office_request` files a request and `reply_to_back_office_request` replies to one of the user's requests. Both send at once in the user's name and cannot be deleted: show the user the exact category, title and description (or reply text) first, and call them only after the user confirms it. When these tools are not available to the user, tell them to file it in the Requests section of the back office themselves.
 
 ## Rules
 
