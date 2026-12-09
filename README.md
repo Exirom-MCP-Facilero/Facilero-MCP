@@ -72,9 +72,11 @@ allowed to create plugins with MCP servers, adds it:
 
 ### Grok
 
-1. Open `https://grok.com/connectors`.
-2. Add a new connector and select Custom.
-3. Enter `https://mcp.facilero.com/mcp` and complete the sign-in: see [Sign-in](#sign-in).
+1. Open Settings, then Connect Apps.
+2. Select the Custom filter, then choose Add a custom connector.
+3. In the Add MCP Server form, enter a name, for example Facilero, and `https://mcp.facilero.com/mcp` as the Server
+   URL. Leave Headers empty and choose Add MCP.
+4. Complete the sign-in: see [Sign-in](#sign-in).
 
 ## Sign-in
 
@@ -112,8 +114,8 @@ as in the back office. The app cannot change a payment, a refund, a setting or a
 ## Disconnect
 
 In the Facilero back office, open Settings, then Security Settings. Under Connected applications, choose Disconnect
-next to the app; it loses access at once. Apps you connected in claude.ai and ChatGPT appear there as Claude and
-ChatGPT; apps on your own computer, such as Claude Code and Codex, appear as Unverified local app.
+next to the app; it loses access at once. Apps you connected in claude.ai, ChatGPT and Grok appear there as Claude,
+ChatGPT and Grok; apps on your own computer, such as Claude Code and Codex, appear as Unverified local app.
 
 To remove the app's side as well:
 
@@ -121,4 +123,5 @@ To remove the app's side as well:
 - Codex: `codex plugin remove facilero@facilero-mcp`.
 - claude.ai: Customize, Connectors, select Facilero, then Remove in its menu.
 - ChatGPT: Settings, Plugins, select Facilero, then Disconnect.
-- Grok: `https://grok.com/connectors`, find Facilero, then Disconnect.
+- Grok: Settings, Connect Apps, open the list of connected apps (the "connected" count at the top right), select
+  Facilero, then Disconnect.
