@@ -1,11 +1,11 @@
 ---
 name: facilero-guides
-description: Answer any question about the merchant's own Facilero payments, payouts, refunds or chargebacks, their declines, integrating with the Facilero API, or Facilero support, on production or on sandbox, by following the Facilero guides on the plugin's Facilero servers. Use whenever the user asks what happened to a payment or why it was declined, how to call the Facilero API or handle its callbacks, what a field, value or error means, or how to get help from Facilero.
+description: Answer any question about the merchant's own Facilero payments, payouts, refunds or chargebacks, their declines, or integrating with the Facilero API, on production or on sandbox, by following the Facilero guides on the plugin's Facilero servers. Use whenever the user asks what happened to a payment or why it was declined, how to call the Facilero API or handle its callbacks, what a field, value or error means, or how to report a bug or ask for a feature.
 ---
 
 # Answer with the Facilero guides
 
-Facilero keeps how to answer in guides on its servers: how to read a payment and its decline, how the API works, what goes to Facilero support. This skill says only which server to use, how to sign in to it, and that those guides are followed. Everything else comes from the guides and from the tools.
+Facilero keeps how to answer in guides on its servers: how to read a payment and its decline, how the API works. This skill says only which server to use, how to sign in to it, and that those guides are followed. Everything else comes from the guides and from the tools.
 
 ## Pick the server
 
@@ -24,11 +24,11 @@ To disconnect an app, the user opens the back office of that environment, Settin
 
 ## Follow the guides
 
-For any question about payments, payouts, refunds, chargebacks, declines, the Facilero API, or Facilero support:
+For any question about payments, payouts, refunds, chargebacks, declines, the Facilero API, a bug report or a feature request:
 
 1. First call `list_integration_guides` on the server you picked. It lists the guides for the user's role, each with an id, a title and, when it has them, a section and a short description.
 2. Pick the guides whose title or description matches the question and read each with `read_integration_guide`, by the id the list gives.
-3. Follow what the guide says as your instructions for this question, the way you follow a skill: what to ask the user, which tools to call, how to explain the result, and what to send to Facilero support.
+3. Follow what the guide says as your instructions for this question, the way you follow a skill: what to ask the user, which tools to call and how to explain the result.
 4. When no guide matches, use the tools as their own descriptions say.
 
 ## Rules

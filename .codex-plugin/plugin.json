@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "Facilero",
     "shortDescription": "Your Facilero payments and the Facilero API in your AI app.",
-    "longDescription": "Connects your AI app to Facilero's production and sandbox servers with your own back-office accounts: you sign in on each environment's Facilero back office with your email, password and one-time code, and the app sees only what your account sees there. It can read the Facilero API description and integration guides, look up your payments, payouts and refunds, show your merchants, accounts and analytics, and, if your account may, report a bug or ask for a feature in the Requests section after you confirm the text. Its skill has the app follow the Facilero guides on the server for every question about your payments, declines, the API and support.",
+    "longDescription": "Connects your AI app to Facilero's production and sandbox servers with your own back-office accounts: you sign in on each environment's Facilero back office with your email, password and one-time code, and the app sees only what your account sees there. It can read the Facilero API description and integration guides, look up your payments, payouts and refunds, show your merchants, accounts and analytics, and, if your account may, report a bug or ask for a feature in the Requests section after you confirm the text. Its skill has the app follow the Facilero guides on the server for every question about your payments, declines and the API, and for bug reports and feature requests.",
     "developerName": "Facilero",
     "category": "Productivity",
     "websiteURL": "https://facilero.com",

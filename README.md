@@ -14,10 +14,10 @@ Facilero has two MCP servers, one for each environment:
 - You sign in to each server separately, with your back-office account of that environment. Connect the ones you
   need: the sandbox while you integrate and test, production for your real payments.
 - This plugin adds both servers to Claude Code and Codex, as `facilero` (production) and `facilero-sandbox`
-  (sandbox), with one skill, `facilero-guides`. For any question about your payments, declines, the Facilero API or
-  Facilero support, it has the app read the Facilero guides on the server and follow them. It uses the sandbox
-  server when you are integrating or testing, or name the sandbox, and the production server otherwise; when it is
-  not clear, it asks you.
+  (sandbox), with one skill, `facilero-guides`. For any question about your payments, declines or the Facilero
+  API, or to report a bug or ask for a feature, it has the app read the Facilero guides on the server and follow
+  them. It uses the sandbox server when you are integrating or testing, or name the sandbox, and the production
+  server otherwise; when it is not clear, it asks you.
 - In claude.ai, ChatGPT and Grok you connect a server by its address; the skill comes only with the plugin.
 
 ## What you need
