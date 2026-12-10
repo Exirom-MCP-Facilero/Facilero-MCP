@@ -31,9 +31,9 @@ When the tools of the server you need are not available, it is not signed in yet
 
 ## A callback did not arrive
 
-1. Ask for the payment's Request ID (the `requestId` the user sent) or Transaction ID (the numeric `transactionId` of the API answer, "Transaction ID" in the back office), whichever the user has, and on which environment it was sent, unless that is clear.
+1. Ask for the payment's Request ID (the `requestId` the user sent) or Transaction ID (the numeric `transactionId` of the API answer, "Transaction ID" in the back office; for a refund, the `refundId` of the refund's API answer or callbacks, whose `transactionId` is the id of the refunded payment), whichever the user has, and on which environment it was sent, unless that is clear.
    - With a Request ID, search with it as `requestId` in `search_card_payments`, `search_apm_payments`, `search_card_payouts`, `search_apm_payouts` or `search_refunds`, the tool of its type, or in that order when the type is not known; a search by an id covers every date. When it finds several transactions, ask which one. Then read the transaction with the tool of its type by the `id` the search result gives.
-   - With a Transaction ID, read the transaction with the tool of its type: `get_card_transaction`, `get_apm_transaction`, `get_refund_transaction`, `get_card_payout_transaction` or `get_apm_payout_transaction`. When the type is not known, try them in turn until one returns the transaction; an answer that it is not of that type means: try the next tool.
+   - With a Transaction ID, read the transaction with the tool of its type: `get_card_transaction`, `get_apm_transaction`, `get_refund_transaction` for a refund by its `refundId`, `get_card_payout_transaction` or `get_apm_payout_transaction`. When the type is not known, try them in turn until one returns the transaction; an answer that it is not of that type means: try the next tool.
 2. When no transaction has this Request ID on the server you picked, ask whether it was sent to the other environment before you conclude anything.
 3. Read the guide "Help with the API integration" and answer as it says.
 
