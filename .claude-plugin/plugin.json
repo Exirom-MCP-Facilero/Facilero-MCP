@@ -1,7 +1,7 @@
 {
   "name": "facilero",
-  "version": "0.2.0",
-  "description": "Facilero's production and sandbox MCP servers for your AI app, each signed in with your Facilero back-office account of that environment, and skills for integrating with the Facilero API and explaining your payments.",
+  "version": "0.3.0",
+  "description": "Facilero's production and sandbox MCP servers for your AI app, each signed in with your Facilero back-office account of that environment, and a skill that answers your questions by following the Facilero guides on the servers.",
   "author": {
     "name": "Facilero",
     "url": "https://facilero.com"

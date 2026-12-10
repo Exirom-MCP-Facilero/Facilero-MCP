@@ -14,14 +14,11 @@ Facilero has two MCP servers, one for each environment:
 - You sign in to each server separately, with your back-office account of that environment. Connect the ones you
   need: the sandbox while you integrate and test, production for your real payments.
 - This plugin adds both servers to Claude Code and Codex, as `facilero` (production) and `facilero-sandbox`
-  (sandbox), with two skills:
-  - `api-integration`: help with integrating the Facilero API (endpoints, fields, errors, callbacks and their
-    signature, the Request ID, credentials).
-  - `analyze-payment`: look up one of your payments, payouts or refunds by its Transaction ID or your own Request
-    ID and explain its status or decline in plain words.
-  - Both skills use the sandbox server when you are integrating or testing, or name the sandbox, and the production
-    server otherwise; when it is not clear, they ask you.
-- In claude.ai, ChatGPT and Grok you connect a server by its address; the skills come only with the plugin.
+  (sandbox), with one skill, `facilero-guides`. For any question about your payments, declines, the Facilero API or
+  Facilero support, it has the app read the Facilero guides on the server and follow them. It uses the sandbox
+  server when you are integrating or testing, or name the sandbox, and the production server otherwise; when it is
+  not clear, it asks you.
+- In claude.ai, ChatGPT and Grok you connect a server by its address; the skill comes only with the plugin.
 
 ## What you need
 
@@ -46,8 +43,7 @@ To sign in, run `/mcp`, select `plugin:facilero:facilero` for production or `plu
 the sandbox, and choose Authenticate. Your browser opens the back office of that environment: see
 [Sign-in](#sign-in).
 
-The skills are `/facilero:api-integration` and `/facilero:analyze-payment`; Claude Code also uses them by itself when
-a question fits.
+The skill is `/facilero:facilero-guides`; Claude Code also uses it by itself when a question fits.
 
 ## Install in Codex
 
