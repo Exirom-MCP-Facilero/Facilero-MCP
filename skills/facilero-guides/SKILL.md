@@ -5,7 +5,7 @@ description: Answer any question about the merchant's own Facilero payments, pay
 
 # Answer with the Facilero runbooks
 
-Facilero keeps how to answer in runbooks on its servers: how to read a payment and its decline, how the API works. This skill says only which server to use, how to sign in to it, and that those runbooks are followed. Everything else comes from the guides and from the tools.
+Facilero keeps how to answer in runbooks on its servers: how to read a payment and its decline, how the API works. This skill says only which server to use, how to sign in to it, and that those runbooks are followed. Everything else comes from the runbooks and from the tools.
 
 ## Pick the server
 
