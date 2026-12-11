@@ -1,8 +1,8 @@
 # Facilero for AI apps
 
 Connect your AI app to Facilero with your own Facilero back-office account. The app can then read the Facilero API
-description and guides, look up your payments and explain them, and report a bug or ask for a feature in the Requests
-section, always with your own access: it sees only what your account sees in the back office.
+description and guides, look up your payments and explain them, and ask for a new feature in the Requests section,
+always with your own access: it sees only what your account sees in the back office.
 
 Facilero has two MCP servers, one for each environment:
 
@@ -15,9 +15,9 @@ Facilero has two MCP servers, one for each environment:
   need: the sandbox while you integrate and test, production for your real payments.
 - This plugin adds both servers to Claude Code and Codex, as `facilero` (production) and `facilero-sandbox`
   (sandbox), with one skill, `facilero-guides`. For any question about your payments, declines or the Facilero
-  API, or to report a bug or ask for a feature, it has the app read the Facilero guides on the server and follow
-  them. It uses the sandbox server when you are integrating or testing, or name the sandbox, and the production
-  server otherwise; when it is not clear, it asks you.
+  API, or to ask for a new feature, it has the app open the matching runbook on the server and follow it. It uses
+  the sandbox server when you are integrating or testing, or name the sandbox, and the production server otherwise;
+  when it is not clear, it asks you.
 - In claude.ai, ChatGPT and Grok you connect a server by its address; the skill comes only with the plugin.
 
 ## What you need
@@ -116,14 +116,14 @@ privacy policy: https://facilero.com/privacy-policy/
 Everything runs with your back-office access in the environment of the server, for the merchants assigned to you,
 and only with the permissions your user has:
 
-- the Facilero API description and integration guides;
+- the Facilero API description and integration guides, and the Facilero runbooks and documents for your role;
 - your card and APM payments, payouts, refunds and chargebacks, and the payment page a card payment started from: look
   one up by its Transaction ID or your Request ID, or search a period;
 - your merchants and merchant accounts;
 - analytics: volume, approval rate, declines and card issuers;
-- your requests in the Requests section, which is for reporting a bug in the back office or the API and for asking
-  for a new feature. If your user may create requests, the app can file a new one or reply to one: it shows you the
-  exact text first and sends it only after you confirm. A request or reply is sent at once and cannot be deleted.
+- your requests in the Requests section, which is for asking for a new feature of the back office or the API. If
+  your user may create requests, the app can file a new one or reply to one: it shows you the exact text first and
+  sends it only after you confirm. A request or reply is sent at once and cannot be deleted.
 
 A transaction shows its provider group, not the provider, and a decline shows the general description of its code,
 as in the back office. The app cannot change a payment, a refund, a setting or a user: for these, and for anything

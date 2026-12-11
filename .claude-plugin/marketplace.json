@@ -9,7 +9,7 @@
     {
       "name": "facilero",
       "source": "./",
-      "description": "Facilero's production and sandbox MCP servers for your AI app, each signed in with your Facilero back-office account of that environment, and a skill that answers your questions by following the Facilero guides on the servers.",
+      "description": "Facilero's production and sandbox MCP servers for your AI app, each signed in with your Facilero back-office account of that environment, and a skill that answers your questions by following the Facilero runbooks on the servers.",
       "version": "0.3.0",
       "category": "productivity"
     }
