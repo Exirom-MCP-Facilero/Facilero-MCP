@@ -1,0 +1,13 @@
+{
+  "name": "facilero",
+  "version": "0.3.0",
+  "description": "Facilero's production and sandbox MCP servers for your AI app, each signed in with your Facilero back-office account of that environment, and a skill that answers your questions by following the Facilero runbooks on the servers.",
+  "author": {
+    "name": "Facilero",
+    "url": "https://facilero.com"
+  },
+  "homepage": "https://github.com/Exirom-MCP-Facilero/Facilero-MCP",
+  "repository": "https://github.com/Exirom-MCP-Facilero/Facilero-MCP",
+  "privacyPolicyUrl": "https://facilero.com/privacy-policy/",
+  "keywords": ["facilero", "payments", "mcp"]
+}

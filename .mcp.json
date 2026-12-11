@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "facilero": {
+      "type": "http",
+      "url": "https://mcp.facilero.com/mcp"
+    },
+    "facilero-sandbox": {
+      "type": "http",
+      "url": "https://mcp.sandbox.facilero.com/mcp"
+    }
+  }
+}

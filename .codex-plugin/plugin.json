@@ -1,0 +1,27 @@
+{
+  "name": "facilero",
+  "version": "0.3.0",
+  "description": "Facilero's production and sandbox MCP servers for your AI app, each signed in with your Facilero back-office account of that environment, and a skill that answers your questions by following the Facilero runbooks on the servers.",
+  "author": {
+    "name": "Facilero",
+    "url": "https://facilero.com"
+  },
+  "homepage": "https://github.com/Exirom-MCP-Facilero/Facilero-MCP",
+  "repository": "https://github.com/Exirom-MCP-Facilero/Facilero-MCP",
+  "keywords": ["facilero", "payments", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Facilero",
+    "shortDescription": "Your Facilero payments and the Facilero API in your AI app.",
+    "longDescription": "Connects your AI app to Facilero's production and sandbox servers with your own back-office accounts: you sign in on each environment's Facilero back office with your email, password and one-time code, and the app sees only what your account sees there. It can read the Facilero API description and integration guides, look up your payments, payouts and refunds, show your merchants, accounts and analytics, and, if your account may, ask for a new feature in the Requests section after you confirm the text. Its skill has the app follow the Facilero runbooks on the server for every question about your payments, declines and the API, and for feature requests.",
+    "developerName": "Facilero",
+    "category": "Productivity",
+    "websiteURL": "https://facilero.com",
+    "privacyPolicyURL": "https://facilero.com/privacy-policy/",
+    "defaultPrompt": [
+      "Why did my sandbox payment with this Request ID fail?",
+      "How do I check that a Facilero callback really came from Facilero?"
+    ]
+  }
+}
